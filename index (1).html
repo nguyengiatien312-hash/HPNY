@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year Brooo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Chống chọn văn bản khi click nhanh trên điện thoại */
+            user-select: none; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        .main-title {
+            position: absolute;
+            top: 10%;
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem; /* Giảm size cho mobile */
+            color: #00d2ff;
+            text-align: center;
+            width: 100%;
+            text-shadow: 0 0 15px #00d2ff;
+            z-index: 1;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 8%;
+            font-size: 0.9rem;
+            color: #ffcc00;
+            z-index: 1;
+            animation: blink 1.5s infinite;
+        }
+
+        /* Tối ưu Modal cho điện thoại */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.9);
+            width: 85%; /* Chiều rộng linh hoạt theo màn hình */
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 20px #00f2fe;
+            text-align: center;
+            box-sizing: border-box;
+            animation: zoomIn 0.4s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+            color: #00f2fe;
+        }
+
+        .modal p {
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin: 10px 0;
+        }
+
+        .btn-close {
+            background: #00f2fe;
+            color: black;
+            border: none;
+            padding: 10px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 10px;
+            width: 100%; /* Nút bấm to dễ chạm trên mobile */
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+    <div class="main-title">🥳 HPNY 2026 🥳</div>
+    <div class="instruction">👉 Chạm 2 lần vào màn hình 🔥</div>
+
+    <div id="wishModal" class="modal">
+        <h2>Happy New Year</h2>
+        <p>Chúc bạn năm mới giàu bất ngờ 💸</p>
+        <p>Học ít hiểu nhiều <br> Sức khỏe dồi dào,<br>deadline tự cook, tiền tự chui vào túi.</p>
+        <p>Crush tự đổ, game auto thắng,<br>thi cử auto điểm cao.</p>
+        <p>Chơi hết mình – sống hết cỡ –<br>và luôn bên nhau nha 🤝❤️</p>
+        <p><strong>2026 vui vẻ!!!</strong></p>
+        <button class="btn-close" onclick="closeModal()">Đóng</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const modal = document.getElementById('wishModal');
+        let clickCount = 0;
+ 
+
+        // Dùng 'pointerdown' để nhạy hơn trên cả cảm ứng và chuột
+        document.addEventListener('pointerdown', (e) => {
+            if (modal.style.display === 'block') return;
+
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
+
+            clickCount++;
+            if(clickCount >= 2) {
+                setTimeout(() => { modal.style.display = 'block'; }, 400);
+            }
+        });
+
+        function closeModal() { modal.style.display = 'none'; clickCount = 0; }
+    </script>
+</body>
+</html>
